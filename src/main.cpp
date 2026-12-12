@@ -84,8 +84,13 @@ int main() {
         t.join();
     }
 
-    stbi_write_jpg("output.jpg", width, height, channels, output_image.data(), 100);
+    const int saved = stbi_write_jpg("output.jpg", width, height, channels, output_image.data(), 100);
     stbi_image_free(image);
+
+    if (!saved) {
+        std::cerr << "Не удалось сохранить output.jpg\n";
+        return 1;
+    }
 
     std::cout << "Готово! Сохранено в output.jpg\n";
     return 0;
