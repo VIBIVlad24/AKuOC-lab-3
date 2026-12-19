@@ -69,7 +69,7 @@ int main() {
         return 1;
     }
 
-    const int NUM_WORKERS = 4;
+    const int NUM_WORKERS = 2;
     pid_t children[NUM_WORKERS];
     int started = 0;
     for (; started < NUM_WORKERS; ++started) {
